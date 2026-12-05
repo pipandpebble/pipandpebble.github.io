@@ -37,6 +37,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Install Android SDK platform 37
+        run: |
+          SDKROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(ls -d "$SDKROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-37" > /dev/null 2>&1 \
+            || echo "::warning::platform 37 not preinstalled; Gradle will try to download it"
+          "$SDKMANAGER" --list_installed | grep -E 'platforms|build-tools' || true
+
       - name: Install npm dependencies
         run: npm ci
 
