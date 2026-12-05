@@ -1,0 +1,36 @@
+name: Publish APK to builds branch
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the built artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pip-pebble-android
+          path: artifact
+          run-id: 47525080063
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push the APK to the builds branch
+        run: |
+          set -e
+          find artifact -type f -maxdepth 4 | sed 's/^/found: /'
+          APK=$(find artifact -name 'app-release.apk' | head -1)
+          test -n "$APK"
+          mkdir -p pub && cp "$APK" pub/pip-pebble-star-adventure-3.5.1.apk
+          cd pub
+          git init -q -b builds
+          git -c user.name=pipandpebble -c user.email=pipandpebble@users.noreply.github.com add .
+          git -c user.name=pipandpebble -c user.email=pipandpebble@users.noreply.github.com commit -q -m "Pip and Pebble 3.5.1 signed release APK"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" builds
