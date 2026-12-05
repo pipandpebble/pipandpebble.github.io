@@ -1,0 +1,20 @@
+{
+  "name": "pip-pebble-android",
+  "version": "3.5.1",
+  "private": true,
+  "description": "Android wrapper for Pip & Pebble: Star Adventure (Capacitor)",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:patch": "node scripts/patch-android.mjs",
+    "assets": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0",
+    "@capacitor/assets": "4.0.0"
+  }
+}

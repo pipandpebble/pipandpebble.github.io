@@ -1,0 +1,13 @@
+{
+  "appId": "com.pipandpebble.staradventure",
+  "appName": "Pip & Pebble: Star Adventure",
+  "webDir": "pwa",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
